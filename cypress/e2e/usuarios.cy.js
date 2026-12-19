@@ -143,7 +143,7 @@ describe('DELETE - Teste de API - Gestão de Usuários', () => {
         cy.cadastrarUsuario('user para deletar', 'email@deletar.com', 'senha123').then(userId=>{
         cy.api({
             method: 'DELETE',
-            url: 'users/31',
+            url: `users/${userId}`,
             headers: { 'Authorization': token }
         }).should(response => {
             expect(response.status).to.equal(200)
