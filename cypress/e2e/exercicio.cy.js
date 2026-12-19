@@ -1,14 +1,16 @@
 /// <reference types="cypress" />
 import { cadastrarLivro } from "../support/api/cadastrarLivro";
+import { gerarToken } from "../support/api/gerarToken";
+import { gerarToken2 } from "../support/api/gerarToken2";
 
 describe('Testes da Funcionalidade Catálogo de Livros', () => {
      let token
      let token2
      beforeEach(() => {
-          cy.geraToken('admin@biblioteca.com', 'admin123').then(tkn => {
+          gerarToken('admin@biblioteca.com', 'admin123').then(tkn => {
                token = tkn
           })
-          cy.geraToken('usuario@teste.com', 'user123').then(tkn => {
+          gerarToken2('usuario@teste.com', 'user123').then(tkn => {
                token2 = tkn
           })
      });
@@ -56,17 +58,17 @@ describe('Testes da Funcionalidade Catálogo de Livros', () => {
      // Objetivo: Validar que um novo livro é adicionado com sucesso ao catálogo -- Realizado
      // Verificar que apenas admin pode adicionar novos livros (validação de permissão) -- Realizado
      it('POST - Deve cadastrar um novo livro com sucesso', () => {
-          let titulo = `teste${Date.now()}`
-          let autor = `José de Teste${Date.now()}`
+          let titulo = `teste ${Date.now()}`
+          let autor = `José de Teste ${Date.now()}`
           //não admin
-          cy.api({
+           cy.api({
                method: 'POST',
                url: 'books',
                headers: { 'Authorization': token2 },
                failOnStatusCode: false,
                body: {
-                    "title": "teste",
-                    "author": "José de Teste",
+                    "title": titulo,
+                    "author": autor,
                     "category": "Literatura Brasileira",
                     "total_copies": 2
                }
@@ -187,7 +189,7 @@ describe('Testes da Funcionalidade Catálogo de Livros', () => {
           //não admin
           cy.api({
                method: 'PUT',
-               url: 'books/21',
+               url: 'books/1',
                headers: { 'Authorization': token2 },
                failOnStatusCode: false,
                body: {
@@ -229,7 +231,7 @@ describe('Testes da Funcionalidade Catálogo de Livros', () => {
           //não admin
           cy.api({
                method: 'DELETE',
-               url: 'books/4',
+               url: 'books/1',
                failOnStatusCode: false,
                headers: { 'Authorization': token2 }
           }).should(response => {
