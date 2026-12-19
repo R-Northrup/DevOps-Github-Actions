@@ -27,14 +27,14 @@ jobs:
 
     - name: instalar dependências do servidor
       working-directory: ./Servidor
-      run: npm install
+      run: npm ci
+
+    - name: Instalar dependências projeto
+      run: npm ci
 
     - name: iniciar servidor
       working-directory: ./Servidor
-      run: npm start
-
-    - name: Instalar dependências projeto
-      run: npm install
+      run: npm start &
 
     - name: Executar testes
       run: npm run test
