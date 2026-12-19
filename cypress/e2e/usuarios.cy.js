@@ -1,8 +1,9 @@
 /// <reference types="cypress"/>
+import { gerarToken } from "../support/api/gerarToken";
 
 let token
 beforeEach(() => {
-    cy.geraToken('admin@biblioteca.com', 'admin123').then(tkn => {
+   gerarToken('admin@biblioteca.com', 'admin123').then(tkn => {
         token = tkn
     })
 });
